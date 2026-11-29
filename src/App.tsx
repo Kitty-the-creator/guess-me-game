@@ -54,10 +54,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-guessme-canvas text-[#1F1733]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-guessme-canvas text-[#1F1733]">
       <Navbar currentPath={normalized} onNavigate={navigate} />
 
-      <main className="flex-1">{content}</main>
+      <main className="flex-1 min-w-0 w-full max-w-full">{content}</main>
 
       <footer className="border-t border-[rgba(109,74,255,0.1)] bg-white/75 mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#584E73]">

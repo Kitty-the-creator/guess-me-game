@@ -39,8 +39,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-[rgba(109,74,255,0.1)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 w-full max-w-full bg-white/85 backdrop-blur-md border-b border-[rgba(109,74,255,0.1)]">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-8 min-w-0">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="/"
@@ -48,7 +48,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             e.preventDefault();
             go('/');
           }}
-          className="font-display text-xl font-extrabold tracking-tight text-[#1F1733] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] rounded-md"
+          className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#1F1733] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] rounded-md"
         >
           GUESS ME!
         </a>
@@ -76,11 +76,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </nav>
 
         {/* Zone 3: 1 primary action + mobile menu trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => go('/create')}
-            className="px-4 py-2 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] focus-visible:ring-offset-2"
+            className="px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] focus-visible:ring-offset-2 min-h-[40px]"
           >
             Create Game
           </button>
@@ -88,7 +88,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#1F1733] hover:bg-[#F4EFFF] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#1F1733] hover:bg-[#F4EFFF] transition-colors cursor-pointer shrink-0"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

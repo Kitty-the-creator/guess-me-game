@@ -257,20 +257,20 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
   const publicUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/g/${game.publicCode}`;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8 min-w-0">
       {/* Header */}
-      <div className="card-elevated rounded-3xl p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
+      <div className="card-elevated rounded-3xl p-4 sm:p-8 space-y-5 sm:space-y-6 min-w-0">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 min-w-0">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             <AvatarBadge avatarId={game.creatorAvatar} size="lg" />
-            <div>
-              <p className="text-xs font-semibold text-[#DB2777] mb-0.5">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#DB2777] mb-0.5 wrap-anywhere">
                 Private Creator Dashboard · Never share this page URL
               </p>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1F1733]">
+              <h1 className="font-display text-xl sm:text-3xl font-extrabold text-[#1F1733] wrap-anywhere">
                 {game.title}
               </h1>
-              <p className="text-xs text-[#584E73] mt-0.5">
+              <p className="text-xs text-[#584E73] mt-0.5 wrap-anywhere">
                 Code: <span className="font-mono-tabular font-semibold">{game.publicCode}</span> ·
                 Edition v{game.questionVersion} ·{' '}
                 <span className={game.isActive ? 'text-[#059669] font-semibold' : 'text-[#BE123C] font-semibold'}>
@@ -284,33 +284,33 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
             <button
               type="button"
               onClick={handleCopyPublic}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer min-h-[44px]"
             >
-              {copiedPublic ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copiedPublic ? <Check className="w-4 h-4 shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
               <span>{copiedPublic ? 'Public Link Copied!' : 'Copy Public Link'}</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate(`/g/${game.publicCode}`)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer min-h-[44px]"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
               <span>View Game</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate(`/g/${game.publicCode}/leaderboard`)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer min-h-[44px]"
             >
-              <Trophy className="w-4 h-4 text-[#6D4AFF]" />
+              <Trophy className="w-4 h-4 text-[#6D4AFF] shrink-0" />
               <span>Leaderboard</span>
             </button>
           </div>
         </div>
 
         {/* Shareable link display */}
-        <div className="bg-[#FBF9FF] rounded-2xl p-3.5 border border-[rgba(109,74,255,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <span className="text-[#584E73] font-medium">Public player URL:</span>
+        <div className="bg-[#FBF9FF] rounded-2xl p-3.5 border border-[rgba(109,74,255,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs min-w-0">
+          <span className="text-[#584E73] font-medium shrink-0">Public player URL:</span>
           <span className="font-mono-tabular text-[#1F1733] break-all">{publicUrl}</span>
         </div>
 
@@ -342,11 +342,11 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 min-w-0">
         <button
           type="button"
           onClick={() => setTab('attempts')}
-          className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
+          className={`px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer min-h-[44px] ${
             tab === 'attempts'
               ? 'bg-[#1F1733] text-white'
               : 'bg-white text-[#584E73] hover:text-[#1F1733] border border-[rgba(109,74,255,0.12)]'
@@ -357,7 +357,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
         <button
           type="button"
           onClick={() => setTab('questions')}
-          className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
+          className={`px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer min-h-[44px] ${
             tab === 'questions'
               ? 'bg-[#1F1733] text-white'
               : 'bg-white text-[#584E73] hover:text-[#1F1733] border border-[rgba(109,74,255,0.12)]'
@@ -368,7 +368,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
         <button
           type="button"
           onClick={() => setTab('settings')}
-          className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
+          className={`px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer min-h-[44px] ${
             tab === 'settings'
               ? 'bg-[#1F1733] text-white'
               : 'bg-white text-[#584E73] hover:text-[#1F1733] border border-[rgba(109,74,255,0.12)]'
@@ -379,21 +379,21 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
       </div>
 
       {actionError && (
-        <div role="alert" className="rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] px-4 py-3 text-sm font-medium text-[#BE123C]">
+        <div role="alert" className="rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] px-4 py-3 text-sm font-medium text-[#BE123C] wrap-anywhere">
           {actionError}
         </div>
       )}
       {saveMessage && (
-        <div className="rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-3 text-sm font-medium text-[#047857]">
+        <div className="rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-3 text-sm font-medium text-[#047857] wrap-anywhere">
           {saveMessage}
         </div>
       )}
 
       {/* TAB 1: ATTEMPTS & LEADERBOARD */}
       {tab === 'attempts' && (
-        <div className="space-y-4">
+        <div className="space-y-4 min-w-0">
           {attempts.length === 0 ? (
-            <div className="card-elevated rounded-3xl p-10 text-center space-y-3">
+            <div className="card-elevated rounded-3xl p-8 sm:p-10 text-center space-y-3">
               <h2 className="font-display text-xl font-bold text-[#1F1733]">No attempts yet</h2>
               <p className="text-sm text-[#584E73]">
                 Copy your public link above and send it to friends—every completed attempt will
@@ -404,23 +404,23 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
             attempts.map((attempt) => {
               const isOpen = expandedAttemptId === attempt.attemptId;
               return (
-                <div key={attempt.attemptId} className="card-elevated rounded-2xl overflow-hidden">
+                <div key={attempt.attemptId} className="card-elevated rounded-2xl overflow-hidden min-w-0">
                   <button
                     type="button"
                     onClick={() =>
                       setExpandedAttemptId(isOpen ? null : attempt.attemptId)
                     }
-                    className="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[#FBF9FF] transition-colors cursor-pointer"
+                    className="w-full px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[#FBF9FF] transition-colors cursor-pointer min-w-0"
                   >
-                    <div className="flex items-center gap-3.5">
-                      <span className="font-mono-tabular font-bold text-sm text-[#6D4AFF] w-8">
+                    <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <span className="font-mono-tabular font-bold text-sm text-[#6D4AFF] w-8 shrink-0">
                         #{attempt.rank}
                       </span>
-                      <div>
-                        <p className="font-display font-bold text-[#1F1733]">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display font-bold text-[#1F1733] wrap-anywhere">
                           {attempt.playerNickname}
                         </p>
-                        <p className="text-xs text-[#7E7399]">
+                        <p className="text-xs text-[#7E7399] wrap-anywhere">
                           {formatRelativeDate(attempt.createdAt)} ·{' '}
                           {formatDuration(attempt.durationMs)} ·{' '}
                           {attempt.isCurrentVersion
@@ -430,7 +430,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 self-end sm:self-auto">
+                    <div className="flex items-center gap-4 self-end sm:self-auto shrink-0">
                       <div className="text-right">
                         <p className="font-mono-tabular text-lg font-bold text-[#1F1733]">
                           {attempt.scorePercent}%
@@ -448,17 +448,17 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-2 border-t border-[rgba(109,74,255,0.08)] bg-[#FBF9FF] space-y-2.5">
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-[rgba(109,74,255,0.08)] bg-[#FBF9FF] space-y-2.5 min-w-0">
                       {attempt.answers.map((ans, idx) => (
                         <div
                           key={idx}
-                          className="bg-white rounded-xl p-3.5 border border-[rgba(109,74,255,0.1)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                          className="bg-white rounded-xl p-3.5 border border-[rgba(109,74,255,0.1)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs min-w-0"
                         >
-                          <div className="space-y-0.5">
-                            <p className="font-semibold text-[#1F1733]">
+                          <div className="space-y-0.5 min-w-0 flex-1">
+                            <p className="font-semibold text-[#1F1733] wrap-anywhere">
                               Q{idx + 1}. {ans.questionPrompt}
                             </p>
-                            <p className="text-[#584E73]">
+                            <p className="text-[#584E73] wrap-anywhere">
                               Picked:{' '}
                               <span className={ans.isCorrect ? 'text-[#059669] font-semibold' : 'text-[#BE123C] font-semibold'}>
                                 {ans.options[ans.playerSelectedIndex]}
@@ -491,25 +491,25 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
 
       {/* TAB 2: EDIT QUESTIONS & ANSWERS */}
       {tab === 'questions' && (
-        <div className="space-y-5">
-          <div className="rounded-2xl p-4 bg-[#F4EFFF] border border-[rgba(109,74,255,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs text-[#1F1733]">
+        <div className="space-y-5 min-w-0">
+          <div className="rounded-2xl p-4 bg-[#F4EFFF] border border-[rgba(109,74,255,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+            <p className="text-xs text-[#1F1733] wrap-anywhere">
               Editing questions or answer keys increments your game edition (currently{' '}
               <strong className="font-mono-tabular">v{game.questionVersion}</strong>). Previous
               player attempts and scores are preserved cleanly and labeled with their original edition.
             </p>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowBankPicker((v) => !v)}
-                className="px-3.5 py-2 text-xs font-semibold text-[#6D4AFF] bg-white rounded-xl border border-[rgba(109,74,255,0.2)] cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold text-[#6D4AFF] bg-white rounded-xl border border-[rgba(109,74,255,0.2)] cursor-pointer min-h-[40px]"
               >
                 {showBankPicker ? 'Close Bank' : '+ From Question Bank'}
               </button>
               <button
                 type="button"
                 onClick={addCustomQuestion}
-                className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-semibold text-white bg-[#1F1733] rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-semibold text-white bg-[#1F1733] rounded-xl cursor-pointer min-h-[40px]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Custom</span>
@@ -518,9 +518,9 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
           </div>
 
           {showBankPicker && (
-            <div className="card-elevated rounded-3xl p-5 space-y-3">
+            <div className="card-elevated rounded-3xl p-4 sm:p-5 space-y-3 min-w-0">
               <p className="text-sm font-bold text-[#1F1733]">Click any question to append to your game</p>
-              <div className="grid sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto min-w-0">
                 {QUESTION_BANK.slice(0, 40).map((bq) => (
                   <button
                     key={bq.id}
@@ -539,10 +539,10 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                       ]);
                       setShowBankPicker(false);
                     }}
-                    className="text-left p-3 rounded-xl bg-[#FBF9FF] hover:bg-[#F4EFFF] border border-[rgba(109,74,255,0.12)] text-xs cursor-pointer"
+                    className="w-full min-w-0 text-left p-3 rounded-xl bg-[#FBF9FF] hover:bg-[#F4EFFF] border border-[rgba(109,74,255,0.12)] text-xs cursor-pointer"
                   >
                     <p className="text-[#7E7399] mb-0.5">{bq.category}</p>
-                    <p className="font-semibold text-[#1F1733]">{bq.prompt}</p>
+                    <p className="font-semibold text-[#1F1733] wrap-anywhere">{bq.prompt}</p>
                   </button>
                 ))}
               </div>
@@ -550,9 +550,9 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
           )}
 
           {questions.map((q, qIdx) => (
-            <div key={q.id} className="card-elevated rounded-3xl p-5 space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 space-y-2">
+            <div key={q.id} className="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
+                <div className="flex-1 min-w-0 space-y-2">
                   <p className="text-xs font-mono-tabular text-[#6D4AFF] font-semibold">
                     Question {qIdx + 1} · {q.category}
                   </p>
@@ -566,15 +566,15 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                         )
                       )
                     }
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-[#1F1733]"
+                    className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-sm sm:text-base text-[#1F1733]"
                   />
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
                   <button
                     type="button"
                     disabled={qIdx === 0}
                     onClick={() => moveQuestion(qIdx, -1)}
-                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer"
+                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
                   >
                     <ArrowUp className="w-4 h-4" />
                   </button>
@@ -582,7 +582,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     type="button"
                     disabled={qIdx === questions.length - 1}
                     onClick={() => moveQuestion(qIdx, 1)}
-                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer"
+                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
@@ -592,20 +592,20 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     onClick={() =>
                       setQuestions((prev) => prev.filter((_, idx) => idx !== qIdx))
                     }
-                    className="p-2 rounded-lg text-[#BE123C] hover:bg-[#FFF1F2] disabled:opacity-30 cursor-pointer"
+                    className="p-2 rounded-lg text-[#BE123C] hover:bg-[#FFF1F2] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
                 {q.options.map((opt, optIdx) => {
                   const isCorrect = q.correctIndex === optIdx;
                   return (
                     <div
                       key={optIdx}
-                      className={`flex items-center gap-2 p-2 rounded-xl border ${
+                      className={`flex items-center gap-2 p-2 rounded-xl border min-w-0 ${
                         isCorrect
                           ? 'bg-[#F4EFFF] border-[#6D4AFF]'
                           : 'bg-[#FBF9FF] border-[rgba(109,74,255,0.12)]'
@@ -620,7 +620,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                             )
                           )
                         }
-                        className={`w-7 h-7 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${
+                        className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${
                           isCorrect
                             ? 'bg-[#6D4AFF] text-white'
                             : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.2)]'
@@ -659,7 +659,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   )
                 }
                 placeholder="Optional note/explanation..."
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FBF9FF] border border-[rgba(109,74,255,0.1)] text-xs text-[#584E73]"
+                className="w-full min-w-0 px-3 py-2 rounded-lg bg-[#FBF9FF] border border-[rgba(109,74,255,0.1)] text-xs text-[#584E73]"
               />
             </div>
           ))}
@@ -670,9 +670,9 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
               disabled={saving}
               onClick={() => handleSaveChanges(true)}
               style={{ backgroundColor: palette.accent }}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 cursor-pointer shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 cursor-pointer shadow-md min-h-[48px]"
             >
-              <Save className="w-4 h-4" />
+              <Save className="w-4 h-4 shrink-0" />
               <span>{saving ? 'Saving...' : 'Save Questions & Answers'}</span>
             </button>
           </div>
@@ -681,14 +681,14 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
 
       {/* TAB 3: SETTINGS & CONTROLS */}
       {tab === 'settings' && (
-        <div className="space-y-6">
-          <div className="card-elevated rounded-3xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-5 sm:space-y-6 min-w-0">
+          <div className="card-elevated rounded-3xl p-4 sm:p-8 space-y-5 min-w-0">
             <h2 className="font-display text-xl font-bold text-[#1F1733]">
               Edit game details
             </h2>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
+            <div className="grid sm:grid-cols-2 gap-4 min-w-0">
+              <div className="min-w-0">
                 <label className="block text-sm font-semibold text-[#1F1733] mb-1.5">
                   Creator nickname
                 </label>
@@ -697,11 +697,11 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   maxLength={30}
                   value={creatorNickname}
                   onChange={(e) => setCreatorNickname(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
+                  className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label className="block text-sm font-semibold text-[#1F1733] mb-1.5">
                   Game title
                 </label>
@@ -710,12 +710,12 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   maxLength={80}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
+                  className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
                 />
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-sm font-semibold text-[#1F1733] mb-1.5">
                 Game description
               </label>
@@ -724,11 +724,11 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                 maxLength={280}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm resize-none"
+                className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm resize-none"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-sm font-semibold text-[#1F1733] mb-1.5">
                 Creator bio
               </label>
@@ -737,11 +737,11 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                 maxLength={200}
                 value={creatorBio}
                 onChange={(e) => setCreatorBio(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
+                className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-[#1F1733] mb-2">Avatar</p>
               <div className="flex flex-wrap gap-2">
                 {AVATAR_OPTIONS.map((av) => (
@@ -761,7 +761,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-[#1F1733] mb-2">Theme colour</p>
               <div className="flex flex-wrap gap-2">
                 {(Object.keys(THEME_PALETTES) as ThemeColorId[]).map((tid) => {
@@ -771,13 +771,13 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                       key={tid}
                       type="button"
                       onClick={() => setThemeColor(tid)}
-                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer min-h-[40px] ${
                         themeColor === tid
                           ? 'border-[#1F1733] bg-white'
                           : 'border-[rgba(109,74,255,0.15)] bg-[#FBF9FF]'
                       }`}
                     >
-                      <span className="w-4 h-4 rounded-md" style={{ backgroundColor: p.swatch }} />
+                      <span className="w-4 h-4 rounded-md shrink-0" style={{ backgroundColor: p.swatch }} />
                       <span>{p.name}</span>
                     </button>
                   );
@@ -790,26 +790,26 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                 type="button"
                 disabled={saving}
                 onClick={() => handleSaveChanges(false)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer min-h-[46px]"
               >
-                <Save className="w-4 h-4" />
+                <Save className="w-4 h-4 shrink-0" />
                 <span>{saving ? 'Saving...' : 'Save Game Details'}</span>
               </button>
             </div>
           </div>
 
           {/* Pause / Delete Controls */}
-          <div className="card-elevated rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="card-elevated rounded-3xl p-4 sm:p-8 space-y-5 min-w-0">
             <h2 className="font-display text-xl font-bold text-[#1F1733]">
               Visibility & deletion
             </h2>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(109,74,255,0.1)]">
-              <div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(109,74,255,0.1)] min-w-0">
+              <div className="min-w-0">
                 <p className="font-semibold text-[#1F1733]">
                   {game.isActive ? 'Pause new submissions' : 'Resume game'}
                 </p>
-                <p className="text-xs text-[#584E73]">
+                <p className="text-xs text-[#584E73] wrap-anywhere">
                   {game.isActive
                     ? 'Disable new players from starting this quiz while keeping the leaderboard visible.'
                     : 'Re-enable this game so friends can play and submit scores again.'}
@@ -818,26 +818,26 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
               <button
                 type="button"
                 onClick={handleToggleStatus}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-[rgba(109,74,255,0.2)] bg-[#FBF9FF] hover:bg-[#F4EFFF] text-[#1F1733] cursor-pointer shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-[rgba(109,74,255,0.2)] bg-[#FBF9FF] hover:bg-[#F4EFFF] text-[#1F1733] cursor-pointer shrink-0 min-h-[44px]"
               >
                 {game.isActive ? (
                   <>
-                    <PauseCircle className="w-4 h-4 text-[#DB2777]" />
+                    <PauseCircle className="w-4 h-4 text-[#DB2777] shrink-0" />
                     <span>Pause Game</span>
                   </>
                 ) : (
                   <>
-                    <PlayCircle className="w-4 h-4 text-[#059669]" />
+                    <PlayCircle className="w-4 h-4 text-[#059669] shrink-0" />
                     <span>Enable Game</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+              <div className="min-w-0">
                 <p className="font-semibold text-[#BE123C]">Delete this game permanently</p>
-                <p className="text-xs text-[#584E73]">
+                <p className="text-xs text-[#584E73] wrap-anywhere">
                   Removes the public game link, leaderboard, and all attempts immediately.
                 </p>
               </div>
@@ -845,17 +845,17 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#BE123C] bg-[#FFF1F2] hover:bg-[#FFE4E6] rounded-xl cursor-pointer shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#BE123C] bg-[#FFF1F2] hover:bg-[#FFE4E6] rounded-xl cursor-pointer shrink-0 min-h-[44px]"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4 shrink-0" />
                   <span>Delete Game</span>
                 </button>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="px-3.5 py-2 text-xs font-semibold text-[#584E73] bg-[#FBF9FF] rounded-xl cursor-pointer"
+                    className="flex-1 sm:flex-initial px-3.5 py-2.5 text-xs font-semibold text-[#584E73] bg-[#FBF9FF] rounded-xl cursor-pointer min-h-[44px]"
                   >
                     Cancel
                   </button>
@@ -863,7 +863,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     type="button"
                     disabled={deleting}
                     onClick={handleDeleteGame}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#BE123C] hover:bg-[#9F1239] rounded-xl cursor-pointer"
+                    className="flex-1 sm:flex-initial px-4 py-2.5 text-xs font-semibold text-white bg-[#BE123C] hover:bg-[#9F1239] rounded-xl cursor-pointer min-h-[44px]"
                   >
                     {deleting ? 'Deleting...' : 'Confirm Delete'}
                   </button>

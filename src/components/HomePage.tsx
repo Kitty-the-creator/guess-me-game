@@ -36,42 +36,42 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="pb-20">
       {/* Hero Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-14 md:pb-20">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col justify-center"
+            className="lg:col-span-7 min-w-0 flex flex-col justify-center"
           >
             <p className="text-sm font-semibold tracking-wide text-[#6D4AFF] mb-3">
               GUESS ME! · Create. Share. Guess.
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#1F1733] leading-[1.08] text-balance mb-5">
+            <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#1F1733] leading-[1.08] text-balance wrap-anywhere mb-5">
               Create your game. Share it. See who knows you best!
             </h1>
-            <p className="text-base sm:text-lg text-[#584E73] leading-relaxed max-w-xl mb-8">
+            <p className="text-sm sm:text-lg text-[#584E73] leading-relaxed max-w-xl mb-7 sm:mb-8">
               Build a custom personality guessing game in two minutes with zero sign-up.
               Send your link to friends—anyone can jump in on their own time, test how well
               they know your habits and hot takes, and compete on one shared leaderboard.
             </p>
 
             {/* Two Main Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-7 sm:mb-8">
               <button
                 type="button"
                 onClick={() => onNavigate('/create')}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-2xl shadow-md shadow-[#6D4AFF]/20 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-2xl shadow-md shadow-[#6D4AFF]/20 transition-all duration-150 cursor-pointer min-h-[48px] text-center"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-5 h-5 shrink-0" />
                 <span>CREATE YOUR OWN GAME</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('/play')}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-[#1F1733] bg-white hover:bg-[#FDF2F8] border border-[rgba(109,74,255,0.2)] rounded-2xl shadow-sm transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 text-sm sm:text-base font-semibold text-[#1F1733] bg-white hover:bg-[#FDF2F8] border border-[rgba(109,74,255,0.2)] rounded-2xl shadow-sm transition-all duration-150 cursor-pointer min-h-[48px] text-center"
               >
-                <Play className="w-4 h-4 text-[#EC4899] fill-[#EC4899]" />
+                <Play className="w-4 h-4 text-[#EC4899] fill-[#EC4899] shrink-0" />
                 <span>PLAY A GAME</span>
               </button>
             </div>
@@ -90,9 +90,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex"
+            className="lg:col-span-5 min-w-0 flex"
           >
-            <div className="w-full rounded-3xl overflow-hidden card-elevated p-3 bg-white flex flex-col">
+            <div className="w-full min-w-0 rounded-3xl overflow-hidden card-elevated p-3 bg-white flex flex-col">
               <div className="relative w-full aspect-[4/3] lg:flex-1 rounded-2xl overflow-hidden bg-gradient-to-br from-[#EDE9FE] via-[#FDF2F8] to-[#FFFFFF]">
                 {!heroImageError ? (
                   <img
@@ -218,12 +218,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <article
                   key={game.publicCode}
-                  className="card-elevated rounded-3xl p-6 flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5"
+                  className="card-elevated min-w-0 rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5"
                 >
-                  <div>
-                    <div className="flex items-center gap-3.5 mb-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3.5 mb-4 min-w-0">
                       <AvatarBadge avatarId={game.creatorAvatar} size="md" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <h3 className="font-display text-lg font-bold text-[#1F1733] truncate">
                           {game.title}
                         </h3>
@@ -233,7 +233,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </div>
                     </div>
 
-                    <p className="text-sm text-[#584E73] line-clamp-2 mb-4 min-h-[2.5rem]">
+                    <p className="text-sm text-[#584E73] line-clamp-2 wrap-anywhere mb-4 min-h-[2.5rem]">
                       {game.description || game.creatorBio || `Guess ${game.creatorNickname}'s answers across ${game.questionCount} questions.`}
                     </p>
 
@@ -255,18 +255,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       type="button"
                       onClick={() => onNavigate(`/g/${game.publicCode}`)}
                       style={{ backgroundColor: palette.accent }}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-opacity hover:opacity-95 cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-opacity hover:opacity-95 cursor-pointer whitespace-nowrap min-h-[44px]"
                     >
-                      <Play className="w-3.5 h-3.5 fill-white" />
+                      <Play className="w-3.5 h-3.5 fill-white shrink-0" />
                       <span>Play</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigate(`/g/${game.publicCode}/leaderboard`)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
                       title="View Leaderboard"
                     >
-                      <Trophy className="w-4 h-4 text-[#6D4AFF]" />
+                      <Trophy className="w-4 h-4 text-[#6D4AFF] shrink-0" />
                       <span>Ranks</span>
                     </button>
                   </div>

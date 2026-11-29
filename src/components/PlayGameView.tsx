@@ -129,8 +129,8 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
 
   if (stage === 'LOADING') {
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
-        <div className="card-elevated rounded-3xl p-10 animate-pulse space-y-4">
+      <div className="w-full max-w-2xl mx-auto px-3 sm:px-6 py-10 sm:py-16 min-w-0">
+        <div className="card-elevated rounded-3xl p-6 sm:p-10 animate-pulse space-y-4">
           <div className="h-6 bg-[#EDE9FE] rounded-lg w-1/3" />
           <div className="h-10 bg-[#F4EFFF] rounded-xl w-3/4" />
           <div className="h-24 bg-[#FBF9FF] rounded-2xl w-full" />
@@ -141,26 +141,26 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
 
   if (stage === 'ERROR' || !game) {
     return (
-      <div className="max-w-xl mx-auto px-4 sm:px-6 py-16 text-center">
-        <div className="card-elevated rounded-3xl p-8 sm:p-10 space-y-5">
+      <div className="w-full max-w-xl mx-auto px-3 sm:px-6 py-10 sm:py-16 text-center min-w-0">
+        <div className="card-elevated rounded-3xl p-6 sm:p-10 space-y-5 min-w-0">
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1F1733]">
             Game unavailable
           </h1>
-          <p className="text-[#584E73]">
+          <p className="text-[#584E73] wrap-anywhere">
             {loadError || 'This game link does not exist or may have been deleted by its creator.'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => onNavigate('/play')}
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer"
+              className="w-full sm:w-auto px-5 py-3 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] rounded-xl cursor-pointer min-h-[44px]"
             >
               Try Another Code
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="px-5 py-2.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer"
+              className="w-full sm:w-auto px-5 py-3 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl cursor-pointer min-h-[44px]"
             >
               Back to Home
             </button>
@@ -175,42 +175,42 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
   // INTRO SCREEN
   if (stage === 'INTRO') {
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div className="w-full max-w-2xl mx-auto px-3 sm:px-6 py-6 sm:py-14 min-w-0">
         <div
-          className="rounded-3xl p-6 sm:p-9 border shadow-sm"
+          className="w-full min-w-0 rounded-3xl p-4 sm:p-9 border shadow-sm"
           style={{ backgroundColor: palette.softBg, borderColor: palette.border }}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4 mb-5 sm:mb-6 min-w-0">
             <AvatarBadge avatarId={game.creatorAvatar} size="lg" />
-            <div>
-              <p className="text-xs font-semibold text-[#584E73] mb-0.5">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#584E73] mb-0.5 wrap-anywhere">
                 {game.creatorNickname} challenges you
               </p>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1F1733] text-balance">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1F1733] text-balance wrap-anywhere">
                 {game.title}
               </h1>
             </div>
           </div>
 
           {(game.description || game.creatorBio) && (
-            <div className="bg-white/85 rounded-2xl p-4 mb-6 space-y-1.5 border border-black/5">
+            <div className="bg-white/85 rounded-2xl p-3.5 sm:p-4 mb-5 sm:mb-6 space-y-1.5 border border-black/5 min-w-0">
               {game.description && (
-                <p className="text-sm text-[#1F1733] font-medium">{game.description}</p>
+                <p className="text-sm text-[#1F1733] font-medium wrap-anywhere">{game.description}</p>
               )}
               {game.creatorBio && (
-                <p className="text-xs text-[#584E73]">About {game.creatorNickname}: {game.creatorBio}</p>
+                <p className="text-xs text-[#584E73] wrap-anywhere">About {game.creatorNickname}: {game.creatorBio}</p>
               )}
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono-tabular text-[#584E73] mb-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono-tabular text-[#584E73] mb-5 sm:mb-6">
             <span>{game.questionCount} questions</span>
             <span aria-hidden="true">·</span>
             <span>{game.totalAttempts} {game.totalAttempts === 1 ? 'attempt' : 'attempts'}</span>
             {game.highestScore !== null && game.topPlayer && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#1F1733]">
+                <span className="font-semibold text-[#1F1733] wrap-anywhere">
                   Leader: {game.topPlayer} ({game.highestScore}%)
                 </span>
               </>
@@ -218,7 +218,7 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
           </div>
 
           {!game.isActive ? (
-            <div className="bg-white rounded-2xl p-6 text-center space-y-3 border border-black/5">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 text-center space-y-3 border border-black/5">
               <PauseCircle className="w-8 h-8 text-[#DB2777] mx-auto" />
               <h2 className="font-display text-lg font-bold text-[#1F1733]">
                 This game is currently paused
@@ -230,15 +230,15 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate(`/g/${game.publicCode}/leaderboard`)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6D4AFF] rounded-xl cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#6D4AFF] rounded-xl cursor-pointer min-h-[44px]"
               >
                 <Trophy className="w-4 h-4" />
                 <span>View Leaderboard</span>
               </button>
             </div>
           ) : (
-            <form onSubmit={handleStart} className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-              <div>
+            <form onSubmit={handleStart} className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
+              <div className="min-w-0">
                 <label htmlFor="player-nickname" className="block text-sm font-semibold text-[#1F1733] mb-2">
                   Enter your nickname to play
                 </label>
@@ -252,7 +252,7 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                     if (actionError) setActionError(null);
                   }}
                   placeholder="Your nickname (e.g. Jordan)"
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-[#1F1733] focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
+                  className="w-full min-w-0 px-3.5 sm:px-4 py-3.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-base text-[#1F1733] focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                 />
               </div>
 
@@ -267,17 +267,17 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                   type="submit"
                   disabled={starting}
                   style={{ backgroundColor: palette.accent }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer min-h-[48px]"
                 >
-                  <Play className="w-4 h-4 fill-white" />
+                  <Play className="w-4 h-4 fill-white shrink-0" />
                   <span>{starting ? 'Starting...' : 'Start Game'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate(`/g/${game.publicCode}/leaderboard`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#1F1733] bg-[#F6F3FF] hover:bg-[#EDE9FE] rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[48px]"
                 >
-                  <Trophy className="w-4 h-4 text-[#6D4AFF]" />
+                  <Trophy className="w-4 h-4 text-[#6D4AFF] shrink-0" />
                   <span>Leaderboard</span>
                 </button>
               </div>
@@ -295,15 +295,15 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
     const chosen = activeQ ? answers[activeQ.id] : undefined;
 
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="w-full max-w-2xl mx-auto px-3 sm:px-6 py-6 sm:py-12 min-w-0">
         {/* Progress Header */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between text-xs font-medium text-[#584E73] mb-2">
-            <span>
+        <div className="mb-5 sm:mb-6 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#584E73] mb-2 min-w-0">
+            <span className="min-w-0 wrap-anywhere">
               Playing <strong className="text-[#1F1733]">{game.title}</strong> as{' '}
               <strong className="text-[#1F1733]">{playerNickname}</strong>
             </span>
-            <span className="font-mono-tabular font-semibold text-[#6D4AFF]">
+            <span className="font-mono-tabular font-semibold text-[#6D4AFF] shrink-0">
               {currentIdx + 1} / {questions.length}
             </span>
           </div>
@@ -327,18 +327,18 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="card-elevated rounded-3xl p-6 sm:p-8 space-y-6"
+              className="w-full min-w-0 card-elevated rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-5 sm:space-y-6"
             >
-              <div>
-                <p className="text-xs font-medium text-[#7E7399] mb-2">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-[#7E7399] mb-1.5 sm:mb-2">
                   Question {currentIdx + 1} · {activeQ.category}
                 </p>
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1F1733] leading-snug text-balance">
+                <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#1F1733] leading-snug wrap-anywhere">
                   {activeQ.prompt}
                 </h2>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5 sm:space-y-3 w-full min-w-0">
                 {activeQ.options.map((opt, idx) => {
                   const isSelected = chosen === idx;
                   return (
@@ -354,7 +354,7 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                             }
                           : undefined
                       }
-                      className={`w-full text-left px-4 py-3.5 rounded-2xl border transition-all duration-150 flex items-center gap-3.5 cursor-pointer ${
+                      className={`w-full min-w-0 text-left px-3 py-3 sm:px-4 sm:py-3.5 rounded-2xl border transition-all duration-150 flex items-start sm:items-center gap-2.5 sm:gap-3.5 cursor-pointer min-h-[48px] ${
                         isSelected
                           ? 'shadow-sm ring-1 ring-black/5'
                           : 'bg-[#FBF9FF] border-[rgba(109,74,255,0.12)] hover:bg-white hover:border-[rgba(109,74,255,0.3)]'
@@ -366,13 +366,15 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                             ? { backgroundColor: palette.accent, color: '#FFFFFF' }
                             : undefined
                         }
-                        className={`w-8 h-8 rounded-xl font-mono-tabular text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-mono-tabular text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 transition-colors ${
                           isSelected ? '' : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.16)]'
                         }`}
                       >
                         {isSelected ? <Check className="w-4 h-4" /> : String.fromCharCode(65 + idx)}
                       </span>
-                      <span className="text-sm sm:text-base font-medium text-[#1F1733]">{opt}</span>
+                      <span className="flex-1 min-w-0 text-sm sm:text-base font-medium text-[#1F1733] leading-snug wrap-anywhere text-left">
+                        {opt}
+                      </span>
                     </button>
                   );
                 })}
@@ -384,7 +386,7 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                 </p>
               )}
 
-              <div className="pt-2 flex items-center justify-between gap-4">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
@@ -392,9 +394,9 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                     setActionError(null);
                     setCurrentIdx((i) => Math.max(0, i - 1));
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#584E73] bg-[#F6F3FF] hover:bg-[#EDE9FE] disabled:opacity-40 rounded-xl cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#584E73] bg-[#F6F3FF] hover:bg-[#EDE9FE] disabled:opacity-40 rounded-xl cursor-pointer min-h-[44px]"
                 >
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className="w-4 h-4 shrink-0" />
                   <span>Back</span>
                 </button>
 
@@ -402,10 +404,10 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                   type="button"
                   onClick={handleNext}
                   style={{ backgroundColor: palette.accent }}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-xl hover:opacity-95 transition-opacity cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold text-white rounded-xl hover:opacity-95 transition-opacity cursor-pointer min-h-[44px]"
                 >
                   <span>{currentIdx === questions.length - 1 ? 'Review Answers' : 'Next'}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>
             </motion.div>
@@ -417,10 +419,10 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
 
   // REVIEW BEFORE FINAL SUBMISSION
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
-      <div className="card-elevated rounded-3xl p-6 sm:p-8">
+    <div className="w-full max-w-2xl mx-auto px-3 sm:px-6 py-6 sm:py-12 space-y-5 sm:space-y-6 min-w-0">
+      <div className="card-elevated rounded-2xl sm:rounded-3xl p-4 sm:p-8 min-w-0">
         <p className="text-xs font-semibold text-[#6D4AFF] mb-1">Almost done!</p>
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1F1733] mb-2">
+        <h1 className="font-display text-xl sm:text-3xl font-extrabold text-[#1F1733] mb-2 wrap-anywhere">
           Review your answers before submitting
         </h1>
         <p className="text-sm text-[#584E73]">
@@ -428,7 +430,7 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 w-full min-w-0">
         {questions.map((q, idx) => {
           const pickedIdx = answers[q.id];
           const pickedLabel = pickedIdx !== undefined ? q.options[pickedIdx] : 'Not answered';
@@ -440,17 +442,17 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
                 setCurrentIdx(idx);
                 setStage('PLAYING');
               }}
-              className="w-full text-left card-elevated rounded-2xl p-4 sm:p-5 hover:border-[#6D4AFF] transition-colors cursor-pointer flex items-center justify-between gap-4"
+              className="w-full min-w-0 text-left card-elevated rounded-2xl p-4 sm:p-5 hover:border-[#6D4AFF] transition-colors cursor-pointer flex items-start sm:items-center justify-between gap-3"
             >
-              <div className="min-w-0">
-                <p className="text-xs text-[#7E7399] mb-1">
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-xs text-[#7E7399] wrap-anywhere leading-snug">
                   Q{idx + 1} · {q.prompt}
                 </p>
-                <p className="text-sm font-semibold text-[#1F1733] truncate">
+                <p className="text-sm font-semibold text-[#1F1733] wrap-anywhere leading-snug">
                   Your pick: <span className="text-[#6D4AFF]">{pickedLabel}</span>
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[#6D4AFF] shrink-0">Edit</span>
+              <span className="text-xs font-semibold text-[#6D4AFF] shrink-0 pt-0.5 sm:pt-0">Edit</span>
             </button>
           );
         })}
@@ -462,16 +464,16 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
         </p>
       )}
 
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={() => {
             setCurrentIdx(questions.length - 1);
             setStage('PLAYING');
           }}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#584E73] bg-white border border-[rgba(109,74,255,0.18)] rounded-xl cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#584E73] bg-white border border-[rgba(109,74,255,0.18)] rounded-xl cursor-pointer min-h-[48px]"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Back to Questions</span>
         </button>
 
@@ -480,9 +482,9 @@ export function PlayGameView({ code, onNavigate }: PlayGameViewProps) {
           disabled={submitting}
           onClick={handleFinalSubmit}
           style={{ backgroundColor: palette.accent }}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 shadow-md cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white rounded-xl hover:opacity-95 disabled:opacity-60 shadow-md cursor-pointer min-h-[48px]"
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-4 h-4 shrink-0" />
           <span>{submitting ? 'Scoring...' : 'Submit Final Answers'}</span>
         </button>
       </div>

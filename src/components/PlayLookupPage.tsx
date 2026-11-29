@@ -56,13 +56,13 @@ export function PlayLookupPage({ onNavigate }: PlayLookupPageProps) {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="max-w-xl mx-auto card-elevated rounded-3xl p-6 sm:p-8 mb-14">
+      <form onSubmit={handleSubmit} className="max-w-xl mx-auto card-elevated rounded-3xl p-4 sm:p-8 mb-12 sm:mb-14">
         <label htmlFor="game-code-input" className="block text-sm font-semibold text-[#1F1733] mb-2">
           Game code or full share link
         </label>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#7E7399] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="flex flex-col sm:flex-row gap-3 min-w-0">
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-[#7E7399] absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="game-code-input"
               type="text"
@@ -72,13 +72,13 @@ export function PlayLookupPage({ onNavigate }: PlayLookupPageProps) {
                 if (error) setError(null);
               }}
               placeholder="e.g. maya-quiz or https://.../g/maya-quiz"
-              className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-[#1F1733] placeholder:text-[#968CB0] focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
+              className="w-full min-w-0 pl-10 sm:pl-11 pr-4 py-3.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.18)] text-sm sm:text-base text-[#1F1733] placeholder:text-[#968CB0] focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
             />
           </div>
           <button
             type="submit"
             disabled={searching}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] disabled:opacity-60 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#6D4AFF] hover:bg-[#5A38E6] disabled:opacity-60 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[48px]"
           >
             <span>{searching ? 'Finding...' : 'Open Game'}</span>
             <ArrowRight className="w-4 h-4" />
@@ -94,14 +94,14 @@ export function PlayLookupPage({ onNavigate }: PlayLookupPageProps) {
 
       {/* Public games directory */}
       <div>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-display text-2xl font-bold text-[#1F1733]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1F1733]">
             Or try a public game
           </h2>
           <button
             type="button"
             onClick={() => onNavigate('/create')}
-            className="text-sm font-semibold text-[#6D4AFF] hover:underline cursor-pointer"
+            className="text-sm font-semibold text-[#6D4AFF] hover:underline cursor-pointer self-start sm:self-auto"
           >
             Create your own instead
           </button>
@@ -118,11 +118,11 @@ export function PlayLookupPage({ onNavigate }: PlayLookupPageProps) {
             {recentGames.map((game) => {
               const palette = getThemePalette(game.themeColor);
               return (
-                <div key={game.publicCode} className="card-elevated rounded-3xl p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
+                <div key={game.publicCode} className="card-elevated min-w-0 rounded-3xl p-5 flex flex-col justify-between">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3 mb-3 min-w-0">
                       <AvatarBadge avatarId={game.creatorAvatar} size="sm" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <h3 className="font-display font-bold text-[#1F1733] truncate">{game.title}</h3>
                         <p className="text-xs text-[#584E73] truncate">
                           by {game.creatorNickname} ·{' '}
