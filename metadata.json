@@ -1,0 +1,6 @@
+{
+  "name": "GUESS ME!",
+  "description": "Create your game. Share it. See who knows you best! A social personality guessing game platform where anyone can create a quiz, share a link, and compete on a shared leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

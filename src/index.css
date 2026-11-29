@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #fbf9ff;
+    --bg-lavender: #f4efff;
+    --bg-blush: #fdf2f8;
+    --surface-card: #ffffff;
+    --ink-primary: #1f1733;
+    --ink-secondary: #584e73;
+    --ink-muted: #7e7399;
+    --accent-violet: #6d4aff;
+    --accent-violet-hover: #5a38e6;
+    --accent-pink: #ec4899;
+    --border-soft: rgba(109, 74, 255, 0.12);
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bg-guessme-canvas {
+  background-color: #fbf9ff;
+  background-image:
+    radial-gradient(at 8% 10%, rgba(237, 233, 254, 0.85) 0px, transparent 48%),
+    radial-gradient(at 92% 14%, rgba(252, 231, 243, 0.8) 0px, transparent 46%),
+    radial-gradient(at 50% 90%, rgba(243, 238, 255, 0.65) 0px, transparent 52%);
+}
+
+.card-elevated {
+  background: #ffffff;
+  border: 1px solid rgba(109, 74, 255, 0.12);
+  box-shadow:
+    0 12px 32px -12px rgba(45, 29, 92, 0.08),
+    0 2px 6px -1px rgba(45, 29, 92, 0.04);
+}
+
+.card-soft-lavender {
+  background: #f6f3ff;
+  border: 1px solid rgba(109, 74, 255, 0.14);
+}
+
+.card-soft-pink {
+  background: #fdf2f8;
+  border: 1px solid rgba(236, 72, 153, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
