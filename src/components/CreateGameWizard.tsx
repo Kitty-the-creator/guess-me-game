@@ -16,6 +16,7 @@ import { useMemo, useState } from 'react';
 import { AVATAR_OPTIONS, getThemePalette, THEME_PALETTES } from '../data/avatars.tsx';
 import { QUESTION_BANK, QUESTION_CATEGORIES } from '../data/questionBank.ts';
 import { createNewGame } from '../lib/api.ts';
+import { AutoGrowTextarea } from './AutoGrowTextarea.tsx';
 import type {
   BankQuestion,
   CreateGameResponse,
@@ -540,30 +541,28 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                     Cancel
                   </button>
                 </div>
-                <input
-                  type="text"
+                <AutoGrowTextarea
                   value={customPrompt}
                   onChange={(e) => setCustomPrompt(e.target.value)}
                   placeholder="Ask anything about yourself (e.g., What is my secret karaoke song?)"
-                  className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-[rgba(109,74,255,0.2)] text-sm text-[#1F1733]"
+                  className="w-full min-w-0 max-w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-[rgba(109,74,255,0.2)] text-sm text-[#1F1733] leading-snug focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                 />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 min-w-0 w-full max-w-full">
                   {customOptions.map((opt, idx) => (
-                    <div key={idx} className="flex items-center gap-2 min-w-0">
+                    <div key={idx} className="flex items-start gap-2.5 min-w-0 w-full max-w-full bg-white p-2.5 rounded-xl border border-[rgba(109,74,255,0.16)]">
                       <button
                         type="button"
                         onClick={() => setCustomCorrect(idx)}
-                        className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer transition-colors ${
+                        className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer transition-colors flex items-center justify-center ${
                           customCorrect === idx
                             ? 'bg-[#6D4AFF] text-white'
-                            : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.2)]'
+                            : 'bg-[#FBF9FF] text-[#584E73] border border-[rgba(109,74,255,0.2)]'
                         }`}
                         title="Mark as your correct answer"
                       >
                         {String.fromCharCode(65 + idx)}
                       </button>
-                      <input
-                        type="text"
+                      <AutoGrowTextarea
                         value={opt}
                         onChange={(e) => {
                           const next = [...customOptions];
@@ -571,17 +570,16 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                           setCustomOptions(next);
                         }}
                         placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                        className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[rgba(109,74,255,0.16)] text-sm text-[#1F1733]"
+                        className="flex-1 min-w-0 w-full max-w-full bg-transparent py-1 text-sm text-[#1F1733] leading-snug focus:outline-none"
                       />
                     </div>
                   ))}
                 </div>
-                <input
-                  type="text"
+                <AutoGrowTextarea
                   value={customExplanation}
                   onChange={(e) => setCustomExplanation(e.target.value)}
                   placeholder="Optional funny note shown after friends guess"
-                  className="w-full min-w-0 px-3.5 sm:px-4 py-2 rounded-xl bg-white border border-[rgba(109,74,255,0.16)] text-xs text-[#1F1733]"
+                  className="w-full min-w-0 max-w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-[rgba(109,74,255,0.16)] text-xs sm:text-sm text-[#1F1733] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                 />
                 <div className="flex justify-end">
                   <button
@@ -738,29 +736,27 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                   Close
                 </button>
               </div>
-              <input
-                type="text"
+              <AutoGrowTextarea
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
                 placeholder="Type your custom question..."
-                className="w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-[rgba(109,74,255,0.2)] text-sm"
+                className="w-full min-w-0 max-w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-[rgba(109,74,255,0.2)] text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 min-w-0 w-full max-w-full">
                 {customOptions.map((opt, idx) => (
-                  <div key={idx} className="flex items-center gap-2 min-w-0">
+                  <div key={idx} className="flex items-start gap-2.5 min-w-0 w-full max-w-full bg-white p-2.5 rounded-xl border border-[rgba(109,74,255,0.16)]">
                     <button
                       type="button"
                       onClick={() => setCustomCorrect(idx)}
-                      className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${
+                      className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer flex items-center justify-center ${
                         customCorrect === idx
                           ? 'bg-[#6D4AFF] text-white'
-                          : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.2)]'
+                          : 'bg-[#FBF9FF] text-[#584E73] border border-[rgba(109,74,255,0.2)]'
                       }`}
                     >
                       {String.fromCharCode(65 + idx)}
                     </button>
-                    <input
-                      type="text"
+                    <AutoGrowTextarea
                       value={opt}
                       onChange={(e) => {
                         const next = [...customOptions];
@@ -768,7 +764,7 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                         setCustomOptions(next);
                       }}
                       placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                      className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[rgba(109,74,255,0.16)] text-sm"
+                      className="flex-1 min-w-0 w-full max-w-full bg-transparent py-1 text-sm text-[#1F1733] leading-snug focus:outline-none"
                     />
                   </div>
                 ))}
@@ -785,9 +781,9 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
             </div>
           )}
 
-          <div className="space-y-5 min-w-0">
+          <div className="space-y-5 min-w-0 w-full max-w-full">
             {deck.map((q, qIdx) => (
-              <div key={q.id} className="card-elevated rounded-3xl p-4 sm:p-7 space-y-5 min-w-0">
+              <div key={q.id} className="card-elevated rounded-3xl p-3.5 sm:p-7 space-y-5 min-w-0 w-full max-w-full">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
                   <div className="flex-1 min-w-0 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-[#7E7399]">
@@ -801,11 +797,11 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                         {q.correctIndex !== null ? 'Answer locked' : 'Select your answer'}
                       </span>
                     </div>
-                    <textarea
-                      rows={2}
+                    <AutoGrowTextarea
+                      rows={1}
                       value={q.prompt}
                       onChange={(e) => updateDeckItem(qIdx, { prompt: e.target.value })}
-                      className="w-full min-w-0 px-4 py-3.5 rounded-2xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-[#1F1733] text-base sm:text-xl leading-snug resize-y focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
+                      className="w-full min-w-0 max-w-full px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-[#1F1733] text-base sm:text-xl leading-snug focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                     />
                   </div>
 
@@ -839,13 +835,13 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 min-w-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 min-w-0 w-full max-w-full">
                   {q.options.map((opt, optIdx) => {
                     const isCorrect = q.correctIndex === optIdx;
                     return (
                       <div
                         key={optIdx}
-                        className={`flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-colors min-w-0 min-h-[60px] ${
+                        className={`flex items-start gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl transition-colors min-w-0 w-full max-w-full min-h-[60px] ${
                           isCorrect
                             ? 'bg-[#F4EFFF] border-2 border-[#6D4AFF] shadow-sm'
                             : 'bg-[#FBF9FF] border border-[rgba(109,74,255,0.14)]'
@@ -864,18 +860,20 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                         >
                           {isCorrect ? <Check className="w-4 h-4" /> : String.fromCharCode(65 + optIdx)}
                         </button>
-                        <input
-                          type="text"
+                        <AutoGrowTextarea
                           value={opt}
                           onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
-                          className="flex-1 bg-transparent text-sm sm:text-base font-medium text-[#1F1733] focus:outline-none min-w-0 py-1"
+                          placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
+                          aria-label={`Option ${String.fromCharCode(65 + optIdx)} text`}
+                          className="flex-1 min-w-0 w-full max-w-full bg-transparent text-sm sm:text-base font-medium text-[#1F1733] leading-snug focus:outline-none py-1.5"
                         />
                         {q.options.length > 2 && (
                           <button
                             type="button"
                             onClick={() => removeOptionFromQuestion(qIdx, optIdx)}
-                            className="text-base text-[#7E7399] hover:text-[#BE123C] px-2 py-1 cursor-pointer shrink-0 min-w-[32px] min-h-[32px]"
+                            className="w-8 h-9 rounded-lg flex items-center justify-center text-lg leading-none text-[#7E7399] hover:text-[#BE123C] hover:bg-[#FFF1F2] cursor-pointer shrink-0 transition-colors"
                             title="Remove option"
+                            aria-label={`Remove option ${String.fromCharCode(65 + optIdx)}`}
                           >
                             ×
                           </button>
@@ -885,19 +883,19 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                   })}
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-1 min-w-0">
-                  <input
-                    type="text"
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 pt-1 min-w-0 w-full max-w-full">
+                  <AutoGrowTextarea
                     value={q.explanation}
                     onChange={(e) => updateDeckItem(qIdx, { explanation: e.target.value })}
                     placeholder="Optional note/explanation shown to friends after they submit..."
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm text-[#584E73]"
+                    aria-label="Optional note or explanation"
+                    className="flex-1 min-w-0 w-full max-w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm text-[#584E73] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]/30"
                   />
                   {q.options.length < 6 && (
                     <button
                       type="button"
                       onClick={() => addOptionToQuestion(qIdx)}
-                      className="text-xs sm:text-sm font-semibold text-[#6D4AFF] hover:underline cursor-pointer whitespace-nowrap self-end sm:self-auto py-1.5"
+                      className="text-xs sm:text-sm font-semibold text-[#6D4AFF] hover:underline cursor-pointer whitespace-nowrap self-end sm:self-center shrink-0 py-1.5"
                     >
                       + Add Option
                     </button>

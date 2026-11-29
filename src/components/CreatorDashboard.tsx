@@ -25,6 +25,7 @@ import {
   toggleCreatorGameStatus,
   updateCreatorGame,
 } from '../lib/api.ts';
+import { AutoGrowTextarea } from './AutoGrowTextarea.tsx';
 import type {
   CreatorDashboardData,
   CreatorDraftQuestion,
@@ -556,8 +557,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   <p className="text-xs sm:text-sm font-mono-tabular text-[#6D4AFF] font-semibold">
                     Question {qIdx + 1} · {q.category}
                   </p>
-                  <textarea
-                    rows={2}
+                  <AutoGrowTextarea
                     value={q.prompt}
                     onChange={(e) =>
                       setQuestions((prev) =>
@@ -566,7 +566,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                         )
                       )
                     }
-                    className="w-full min-w-0 px-4 py-3.5 rounded-2xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-base sm:text-xl leading-snug text-[#1F1733] resize-y focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
+                    className="w-full min-w-0 max-w-full px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-base sm:text-xl leading-snug text-[#1F1733] focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                   />
                 </div>
                 <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
@@ -602,13 +602,13 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 min-w-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 min-w-0 w-full max-w-full">
                 {q.options.map((opt, optIdx) => {
                   const isCorrect = q.correctIndex === optIdx;
                   return (
                     <div
                       key={optIdx}
-                      className={`flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl min-w-0 min-h-[60px] transition-colors ${
+                      className={`flex items-start gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl min-w-0 w-full max-w-full min-h-[60px] transition-colors ${
                         isCorrect
                           ? 'bg-[#F4EFFF] border-2 border-[#6D4AFF] shadow-sm'
                           : 'bg-[#FBF9FF] border border-[rgba(109,74,255,0.14)]'
@@ -632,8 +632,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                       >
                         {isCorrect ? <Check className="w-4 h-4" /> : String.fromCharCode(65 + optIdx)}
                       </button>
-                      <input
-                        type="text"
+                      <AutoGrowTextarea
                         value={opt}
                         onChange={(e) =>
                           setQuestions((prev) =>
@@ -645,15 +644,14 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                             })
                           )
                         }
-                        className="flex-1 bg-transparent text-sm sm:text-base font-medium text-[#1F1733] focus:outline-none min-w-0 py-1"
+                        className="flex-1 min-w-0 w-full max-w-full bg-transparent text-sm sm:text-base font-medium text-[#1F1733] leading-snug focus:outline-none py-1.5"
                       />
                     </div>
                   );
                 })}
               </div>
 
-              <input
-                type="text"
+              <AutoGrowTextarea
                 value={q.explanation}
                 onChange={(e) =>
                   setQuestions((prev) =>
@@ -663,7 +661,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   )
                 }
                 placeholder="Optional note/explanation..."
-                className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm text-[#584E73]"
+                className="w-full min-w-0 max-w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm text-[#584E73] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]/30"
               />
             </div>
           ))}
