@@ -64,7 +64,7 @@ export default function App() {
           <p className="font-semibold text-[#1F1733]">
             GUESS ME! · Create. Share. Guess.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <button
               type="button"
               onClick={() => navigate('/')}

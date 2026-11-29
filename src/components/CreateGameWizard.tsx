@@ -350,7 +350,7 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-12 min-w-0">
+    <div className="w-full max-w-5xl mx-auto px-2.5 sm:px-6 py-6 sm:py-12 min-w-0">
       {/* Stepper Header */}
       <div className="mb-6 sm:mb-8 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-6">
@@ -485,8 +485,8 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
 
       {/* STEP 2: PICK QUESTIONS */}
       {step === 2 && (
-        <div className="space-y-6 min-w-0">
-          <div className="card-elevated rounded-3xl p-4 sm:p-6 min-w-0">
+        <div className="space-y-6 min-w-0 w-full max-w-full">
+          <div className="card-elevated rounded-3xl p-3.5 sm:p-6 min-w-0 w-full max-w-full">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[rgba(109,74,255,0.1)] min-w-0">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#1F1733]">
@@ -638,7 +638,7 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
             </div>
 
             {/* Question List */}
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[460px] overflow-y-auto pr-0.5 sm:pr-1 min-w-0">
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 md:max-h-[540px] md:overflow-y-auto md:pr-1 w-full max-w-full min-w-0">
               {filteredBank.map((q) => {
                 const isSelected = deckIds.has(q.id);
                 return (
@@ -646,26 +646,30 @@ export function CreateGameWizard({ onNavigate }: CreateGameWizardProps) {
                     key={q.id}
                     type="button"
                     onClick={() => toggleBankQuestion(q)}
-                    className={`w-full min-w-0 text-left p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                    className={`w-full max-w-full min-w-0 text-left whitespace-normal p-4 rounded-2xl border transition-all cursor-pointer flex flex-col items-stretch justify-between gap-2.5 ${
                       isSelected
                         ? 'bg-[#F4EFFF] border-[#6D4AFF] shadow-sm'
                         : 'bg-white border-[rgba(109,74,255,0.12)] hover:border-[rgba(109,74,255,0.3)]'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2.5 min-w-0 w-full">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-medium text-[#7E7399] mb-1">{q.category}</p>
-                        <p className="text-sm font-semibold text-[#1F1733] leading-snug wrap-anywhere">{q.prompt}</p>
+                    <div className="flex items-start justify-between gap-3 min-w-0 w-full max-w-full">
+                      <div className="min-w-0 flex-1 text-left">
+                        <p className="text-[11px] sm:text-xs font-medium text-[#7E7399] mb-1 text-left whitespace-normal wrap-anywhere">
+                          {q.category}
+                        </p>
+                        <p className="text-sm sm:text-base font-semibold text-[#1F1733] leading-snug text-left whitespace-normal wrap-anywhere">
+                          {q.prompt}
+                        </p>
                       </div>
                       <span
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           isSelected ? 'bg-[#6D4AFF] text-white' : 'bg-[#F6F3FF] text-[#6D4AFF]'
                         }`}
                       >
-                        {isSelected ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                        {isSelected ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                       </span>
                     </div>
-                    <p className="text-xs text-[#584E73] line-clamp-2 wrap-anywhere w-full">
+                    <p className="text-xs sm:text-sm text-[#584E73] leading-relaxed text-left whitespace-normal wrap-anywhere w-full max-w-full min-w-0">
                       {q.options.join(' · ')}
                     </p>
                   </button>

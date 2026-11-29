@@ -224,16 +224,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <div className="flex items-center gap-3.5 mb-4 min-w-0">
                       <AvatarBadge avatarId={game.creatorAvatar} size="md" />
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-lg font-bold text-[#1F1733] truncate">
+                        <h3 className="font-display text-lg font-bold text-[#1F1733] leading-snug whitespace-normal wrap-anywhere">
                           {game.title}
                         </h3>
-                        <p className="text-xs text-[#584E73] truncate">
+                        <p className="text-xs text-[#584E73] whitespace-normal wrap-anywhere mt-0.5">
                           by {game.creatorNickname} · {formatRelativeDate(game.createdAt)}
                         </p>
                       </div>
                     </div>
 
-                    <p className="text-sm text-[#584E73] line-clamp-2 wrap-anywhere mb-4 min-h-[2.5rem]">
+                    <p className="text-sm text-[#584E73] leading-relaxed whitespace-normal wrap-anywhere mb-4">
                       {game.description || game.creatorBio || `Guess ${game.creatorNickname}'s answers across ${game.questionCount} questions.`}
                     </p>
 

@@ -518,9 +518,9 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
           </div>
 
           {showBankPicker && (
-            <div className="card-elevated rounded-3xl p-4 sm:p-5 space-y-3 min-w-0">
+            <div className="card-elevated rounded-3xl p-4 sm:p-5 space-y-3 min-w-0 w-full max-w-full">
               <p className="text-sm font-bold text-[#1F1733]">Click any question to append to your game</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto min-w-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:max-h-80 sm:overflow-y-auto min-w-0 w-full max-w-full">
                 {QUESTION_BANK.slice(0, 40).map((bq) => (
                   <button
                     key={bq.id}
@@ -539,10 +539,10 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                       ]);
                       setShowBankPicker(false);
                     }}
-                    className="w-full min-w-0 text-left p-3 rounded-xl bg-[#FBF9FF] hover:bg-[#F4EFFF] border border-[rgba(109,74,255,0.12)] text-xs cursor-pointer"
+                    className="w-full max-w-full min-w-0 text-left whitespace-normal p-3.5 rounded-2xl bg-[#FBF9FF] hover:bg-[#F4EFFF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm cursor-pointer flex flex-col items-stretch gap-1.5"
                   >
-                    <p className="text-[#7E7399] mb-0.5">{bq.category}</p>
-                    <p className="font-semibold text-[#1F1733] wrap-anywhere">{bq.prompt}</p>
+                    <p className="text-[11px] text-[#7E7399] text-left whitespace-normal wrap-anywhere">{bq.category}</p>
+                    <p className="font-semibold text-[#1F1733] leading-snug text-left whitespace-normal wrap-anywhere">{bq.prompt}</p>
                   </button>
                 ))}
               </div>

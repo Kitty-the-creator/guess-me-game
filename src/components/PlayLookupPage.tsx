@@ -123,8 +123,8 @@ export function PlayLookupPage({ onNavigate }: PlayLookupPageProps) {
                     <div className="flex items-center gap-3 mb-3 min-w-0">
                       <AvatarBadge avatarId={game.creatorAvatar} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-display font-bold text-[#1F1733] truncate">{game.title}</h3>
-                        <p className="text-xs text-[#584E73] truncate">
+                        <h3 className="font-display font-bold text-[#1F1733] leading-snug whitespace-normal wrap-anywhere">{game.title}</h3>
+                        <p className="text-xs text-[#584E73] whitespace-normal wrap-anywhere mt-0.5">
                           by {game.creatorNickname} ·{' '}
                           <span className="font-mono-tabular">{game.publicCode}</span>
                         </p>
