@@ -550,14 +550,14 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
           )}
 
           {questions.map((q, qIdx) => (
-            <div key={q.id} className="card-elevated rounded-3xl p-4 sm:p-5 space-y-4 min-w-0">
+            <div key={q.id} className="card-elevated rounded-3xl p-4 sm:p-7 space-y-5 min-w-0">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
-                <div className="flex-1 min-w-0 space-y-2">
-                  <p className="text-xs font-mono-tabular text-[#6D4AFF] font-semibold">
+                <div className="flex-1 min-w-0 space-y-2.5">
+                  <p className="text-xs sm:text-sm font-mono-tabular text-[#6D4AFF] font-semibold">
                     Question {qIdx + 1} · {q.category}
                   </p>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={2}
                     value={q.prompt}
                     onChange={(e) =>
                       setQuestions((prev) =>
@@ -566,7 +566,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                         )
                       )
                     }
-                    className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-sm sm:text-base text-[#1F1733]"
+                    className="w-full min-w-0 px-4 py-3.5 rounded-2xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.16)] font-display font-bold text-base sm:text-xl leading-snug text-[#1F1733] resize-y focus:outline-none focus:ring-2 focus:ring-[#6D4AFF]"
                   />
                 </div>
                 <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
@@ -574,7 +574,8 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     type="button"
                     disabled={qIdx === 0}
                     onClick={() => moveQuestion(qIdx, -1)}
-                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
+                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center"
+                    aria-label="Move question up"
                   >
                     <ArrowUp className="w-4 h-4" />
                   </button>
@@ -582,7 +583,8 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     type="button"
                     disabled={qIdx === questions.length - 1}
                     onClick={() => moveQuestion(qIdx, 1)}
-                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
+                    className="p-2 rounded-lg text-[#584E73] hover:bg-[#F4EFFF] disabled:opacity-30 cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center"
+                    aria-label="Move question down"
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
@@ -592,23 +594,24 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                     onClick={() =>
                       setQuestions((prev) => prev.filter((_, idx) => idx !== qIdx))
                     }
-                    className="p-2 rounded-lg text-[#BE123C] hover:bg-[#FFF1F2] disabled:opacity-30 cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
+                    className="p-2 rounded-lg text-[#BE123C] hover:bg-[#FFF1F2] disabled:opacity-30 cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center"
+                    aria-label="Delete question"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 min-w-0">
                 {q.options.map((opt, optIdx) => {
                   const isCorrect = q.correctIndex === optIdx;
                   return (
                     <div
                       key={optIdx}
-                      className={`flex items-center gap-2 p-2 rounded-xl border min-w-0 ${
+                      className={`flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl min-w-0 min-h-[60px] transition-colors ${
                         isCorrect
-                          ? 'bg-[#F4EFFF] border-[#6D4AFF]'
-                          : 'bg-[#FBF9FF] border-[rgba(109,74,255,0.12)]'
+                          ? 'bg-[#F4EFFF] border-2 border-[#6D4AFF] shadow-sm'
+                          : 'bg-[#FBF9FF] border border-[rgba(109,74,255,0.14)]'
                       }`}
                     >
                       <button
@@ -620,13 +623,14 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                             )
                           )
                         }
-                        className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer flex items-center justify-center transition-colors ${
                           isCorrect
                             ? 'bg-[#6D4AFF] text-white'
-                            : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.2)]'
+                            : 'bg-white text-[#584E73] border border-[rgba(109,74,255,0.2)] hover:border-[#6D4AFF]'
                         }`}
+                        aria-label={`Mark option ${String.fromCharCode(65 + optIdx)} as correct answer`}
                       >
-                        {isCorrect ? <Check className="w-3.5 h-3.5 mx-auto" /> : String.fromCharCode(65 + optIdx)}
+                        {isCorrect ? <Check className="w-4 h-4" /> : String.fromCharCode(65 + optIdx)}
                       </button>
                       <input
                         type="text"
@@ -641,7 +645,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                             })
                           )
                         }
-                        className="flex-1 bg-transparent text-sm text-[#1F1733] focus:outline-none min-w-0"
+                        className="flex-1 bg-transparent text-sm sm:text-base font-medium text-[#1F1733] focus:outline-none min-w-0 py-1"
                       />
                     </div>
                   );
@@ -659,7 +663,7 @@ export function CreatorDashboard({ ownerToken, onNavigate }: CreatorDashboardPro
                   )
                 }
                 placeholder="Optional note/explanation..."
-                className="w-full min-w-0 px-3 py-2 rounded-lg bg-[#FBF9FF] border border-[rgba(109,74,255,0.1)] text-xs text-[#584E73]"
+                className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FBF9FF] border border-[rgba(109,74,255,0.12)] text-xs sm:text-sm text-[#584E73]"
               />
             </div>
           ))}
